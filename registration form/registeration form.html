@@ -1,0 +1,119 @@
+<html>
+    <head>
+        <title>Registration form by sr</title>
+        <style>
+            body{
+                background: url(https://www.bing.com/th?id=OHR.MountFryatt_ROW6848657083_tmb.jpg&rf=) no-repeat;
+                background-size:200%;
+                padding-bottom: 200px;}
+            body h1{
+                text-align: center;
+                font-size: 3rem;
+                color: white;
+            }
+            .form{
+                position: absolute;
+                top: 10%;
+                left:50%;
+                transform: translateX(-50%);
+                width: 500px;
+                border: 1px solid rgba(255,255,255,.2);
+                backdrop-filter: blur(10px);
+                border-radius: 10px;
+            }
+            .form h1{
+                text-transform: uppercase;
+                text-align: center;
+                font-size: 30px;
+                color: white;
+            }
+            form{
+                color:white;
+                font-size: 18px;
+                padding-left: 50px;
+                padding-right: 50px;
+                padding-bottom: 0;
+            }
+            .in{
+                padding: 10px 5px;
+                width:100%;
+                border-radius: 5px;
+                margin-top: 10px;
+                margin-bottom: 10px;
+                color: black;
+                border: 0;
+                outline: none;
+            }
+            .check,.gender{
+                color: blue;
+                margin-top: 15px;
+                margin-bottom: 15px;
+                margin-left: 10px;
+                border: 2px solid black;
+            }
+            .submit{
+                margin-inline-start: 50%;
+                width: 50%;
+                padding: 10px;
+                border-radius: 10px;
+                border: 0;
+                color: white;
+                font-size: 20px;
+                background-color:rgb(71, 151, 177) ;
+            }
+            .submit:hover{
+                cursor: pointer;
+                transform: scale(10px);
+            }
+        </style>
+    </head>
+    <body>
+        <h1>RISHI SHRIVASTAV</h1>
+        <div class="form">
+        <h1>Registration form </h1>
+        <form name='myform' method='post' action="../registration.php" target="_blank">
+            Name:<br><input type="text" name="name" class="in" placeholder="Name"><br>
+            Email:<br><input type="email" name="email" class="in" placeholder="Email"><br>
+            Age:<br> <input type="text" name="age" class="in" placeholder="Age"><br>
+            Gender:<br> <input type="radio" name="gender" value="male" class="gender" checked>Male
+            <input type="radio" name="gender" value="female" class="gender">Female
+            <input type="radio" name="gender" value="prefer not to say" class="gender">Prefer not to say<br>
+            Favourite Subject:<br>
+            <input type="checkbox" name="subject[]" value="web" class="check" checked>Web Development<br>
+            <input type="checkbox" name="subject[]" value="network" class="check">Computer Network<br>
+            <input type="checkbox" name="subject[]" value="computerArchitecture" class="check">Computer Architecture and Organizations<br>
+            <input type="checkbox" name="subject[]" value="dbms" class="check"> Database management system<br>
+            Address:<br><textarea name="address" class="in" rows="4" cols="50"></textarea><br>
+            Password:<br><input type="password" name="password" class="in" placeholder="Password"><br>
+            Confirm Password:<br><input type="password" name="cpassword" class="in" placeholder="Password"><br><br>
+            <input type="submit" value="Submit" class="submit" onclick="return validateform()"><br><br>
+        </form>
+        </div>
+        <script>
+            function validateform() {
+                var name = document.myform.name.value;
+                var age = document.myform.age.value;
+                var password = document.myform.password.value;
+                var cpassword = document.myform.cpassword.value;
+                if (name === null || name ===""){
+                    alert("name field should not be empty");
+                    return false;
+                }
+                if (age<1 || age>80){
+                    alert("enter a valid age");
+                    return false;
+                }
+                if (password.length < 6){
+                    alert("password length should be more than or equal to 6");
+                    return false;
+                }
+                if(password != cpassword){
+                    alert("password and confirm password should be same");
+                    return false;
+                }
+                return true;
+                
+            }
+        </script>
+    </body>
+</html>
